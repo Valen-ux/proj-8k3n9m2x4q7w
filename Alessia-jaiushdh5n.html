@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alessia's Chaotic Birthday Adventure</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Fredoka:wght@500;700&family=Caveat:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255, 182, 193, 0.05) 30px, rgba(255, 182, 193, 0.05) 31px),
+                repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(255, 182, 193, 0.05) 30px, rgba(255, 182, 193, 0.05) 31px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .decorative-stitches {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .stitch-circle {
+            position: absolute;
+            border: 3px dashed #fbc2eb;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .stitch1 {
+            width: 150px;
+            height: 150px;
+            top: -75px;
+            right: -75px;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .stitch2 {
+            width: 120px;
+            height: 120px;
+            bottom: -60px;
+            left: -60px;
+            animation: rotate 25s linear infinite reverse;
+        }
+        
+        .stitch3 {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            right: -40px;
+            animation: rotate 15s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .scene {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .scene.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .story-text {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe9f3 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2d3436;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 3px solid #fbc2eb;
+            position: relative;
+        }
+        
+        .story-text::before {
+            content: '🧵';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 24px;
+            background: white;
+            padding: 0 10px;
+        }
+        
+        .story-text strong {
+            color: #e056fd;
+            font-weight: 700;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #2d3436;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(252, 182, 159, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .choice-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .choice-btn:hover::after {
+            left: 100%;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(252, 182, 159, 0.5);
+        }
+        
+        .choice-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-display {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .stat::before {
+            content: '';
+            display: none;
+        }
+        
+        .stat.updated {
+            animation: statPulse 0.5s ease;
+        }
+        
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+        
+        .total-score {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #2d3436;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: 900;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .ending {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .ending-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            color: #6c5ce7;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .ending-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .rank {
+            font-size: 24px;
+            font-weight: 900;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .rank.epic-fail {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+        
+        .rank.normal {
+            background: linear-gradient(135deg, #fab1a0, #ffeaa7);
+            color: #2d3436;
+        }
+        
+        .rank.perfect {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #2d3436;
+            animation: perfectShine 2s ease infinite;
+        }
+        
+        @keyframes perfectShine {
+            0%, 100% { box-shadow: 0 0 20px rgba(253, 203, 110, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(253, 203, 110, 1); }
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .decorative-shape {
+            position: absolute;
+            opacity: 0.2;
+        }
+        
+        .button-shape {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            border-radius: 50%;
+            top: 10%;
+            left: -25px;
+            animation: float 8s ease-in-out infinite;
+            opacity: 0.2;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(20px) rotate(180deg); }
+        }
+        
+        .thread-spool {
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            border-radius: 10px;
+            bottom: 10%;
+            right: -20px;
+            animation: float 10s ease-in-out infinite reverse;
+            position: relative;
+            opacity: 0.2;
+        }
+        
+        .needle {
+            width: 3px;
+            height: 50px;
+            background: linear-gradient(to bottom, #dfe6e9 0%, #b2bec3 100%);
+            border-radius: 2px;
+            top: 50%;
+            left: -10px;
+            transform: rotate(20deg);
+            animation: float 12s ease-in-out infinite;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-stitches">
+            <div class="stitch-circle stitch1"></div>
+            <div class="stitch-circle stitch2"></div>
+            <div class="stitch-circle stitch3"></div>
+        </div>
+        <div class="decorative-shape button-shape"></div>
+        <div class="decorative-shape thread-spool"></div>
+        <div class="decorative-shape needle"></div>
+        
+        <div class="content">
+            <h1 class="title">Alessia's Chaotic Birthday Quest</h1>
+            <p class="subtitle">🧵 One stitch at a time (or 5000 stitches if Roberto has his way) 🧵</p>
+            
+            <div id="scene-start" class="scene active">
+                <div class="story-text">
+                    HAPPY BIRTHDAY ALESSIA!! 🎂 You wake up and chaos has already begun:
+                    <br><br>
+                    🐸 Your 3D chunky frog project is <strong>SO CLOSE</strong> to being done. Like, 20 more stitches. You can FEEL the victory.
+                    <br><br>
+                    💻 Roberto has sent you 12 texts: <strong>"Alessia. ALESSIA. I need you to cross stitch me an ENTIRE COMPUTER. Monitor, keyboard, mouse, THE WORKS. I'll pay you. I'm dead serious."</strong>
+                    <br><br>
+                    🏪 Local craft shop: <strong>"Hi! We love your work! Can you make us 50 tiny bees for our window display? Deadline: next week 😊"</strong>
+                    <br><br>
+                    🎁 A wrapped birthday gift sits on your desk, mysterious and unopened
+                    <br><br>
+                    🐱 The neighborhood cat is at your window, judging your life choices
+                    <br><br>
+                    What's the move?
+                </div>
+                <div class="stat-display">
+                    <div class="stat" id="energy-stat">
+                        <div class="stat-value" id="energy-value">100</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat" id="sanity-stat">
+                        <div class="stat-value" id="sanity-value">100</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="total-score">200</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="makeChoice('finish-frog', -10, -5)">
+                        <span class="icon">🐸</span>FINISH THE CHONKY FROG (so close!)
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('roberto-chaos', -20, -30)">
+                        <span class="icon">💻</span>Respond to Roberto's unhinged request
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('shop-panic', -40, -40)">
+                        <span class="icon">🏪</span>Panic about the shop commission
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('gift-mystery', 20, 30)">
+                        <span class="icon">🎁</span>Ignore everyone, open the gift
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-finish-frog" class="scene">
+                <div class="story-text">
+                    You sit down with the frog. Just 20 more stitches. You're in the ZONE.
+                    <br><br>
+                    Stitch. Stitch. Stitch. IT'S DONE. The frog is MAGNIFICENT. Chubby, perfect, yours.
+                    <br><br>
+                    You take 47 photos. Roberto texts again: <strong>"Have you thought about my computer?"</strong>
+                    <br><br>
+                    The shop texts: <strong>"Following up on the bees! 🐝"</strong>
+                    <br><br>
+                    The cat meows. The gift sits there. Your phone won't stop buzzing.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-frog">90</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-frog">95</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-frog">185</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, -65, 'burnout-crafter')">
+                        <span class="icon">🐝</span>Immediately start the 50 bee commission
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('boundaries-moment', 10, 20)">
+                        <span class="icon">🎁</span>Take a break, open the gift, breathe
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-roberto-chaos" class="scene">
+                <div class="story-text">
+                    You text Roberto back: <strong>"Bro. A FULL computer? Do you understand how many stitches that is?"</strong>
+                    <br><br>
+                    Roberto: <strong>"I KNOW! That's why it'll be SICK! I'll pay you €500!"</strong>
+                    <br><br>
+                    You do the math. That's approximately 847 hours of stitching. For €500. That's like €0.59 per hour.
+                    <br><br>
+                    Roberto: <strong>"Please Alessia 🥺 It's for my desk. Imagine. A CROSS STITCHED COMPUTER."</strong>
+                    <br><br>
+                    The cat stares at you through the window like "girl, really?"
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-roberto">80</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-roberto">70</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-roberto">150</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-80, -70, 'roberto-trap')">
+                        <span class="icon">💻</span>Say yes to keep the peace (MISTAKE)
+                    </button>
+                    <button class="choice-btn" onclick="endGame(20, 40, 'boundaries-king')">
+                        <span class="icon">👑</span>"Roberto that's 847 hours. Make it €5000 or no deal."
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-shop-panic" class="scene">
+                <div class="story-text">
+                    50 BEES. BY NEXT WEEK. That's 7.14 bees per day. You start calculating thread costs, time investment, whether you even WANT to make bees for commercial purposes...
+                    <br><br>
+                    Your brain spirals. What if they're not happy? What if bees are hard? What if you agree and then HATE making bees and you're stuck making bees forever and you become the BEE GIRL and—
+                    <br><br>
+                    Roberto texts: <strong>"Have you thought about my computer?"</strong>
+                    <br><br>
+                    The cat has left. Even the cat can't handle this energy.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-shop">60</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-shop">60</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-shop">120</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-60, -60, 'bee-prison')">
+                        <span class="icon">🐝</span>Say yes out of fear, immediately regret
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('reset-moment', 40, 40)">
+                        <span class="icon">🛁</span>Close phone. Open gift. Reset brain.
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-gift-mystery" class="scene">
+                <div class="story-text">
+                    You put your phone on silent. You open the gift.
+                    <br><br>
+                    Inside: the most beautiful skincare set. Creams, serums, everything. There's a note: <strong>"Taking care of yourself matters ❤️"</strong>
+                    <br><br>
+                    You hadn't realized how tense you were until this moment. Your shoulders were up by your ears. When did that happen?
+                    <br><br>
+                    The cat returns to the window, doing that slow blink thing. Roberto can wait. The shop can wait. The frog is almost done anyway.
+                    <br><br>
+                    You look at the bathroom. Then at your phone (84 unread). Then back at the gift.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-gift">120</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-gift">130</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-gift">250</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-70, -90, 'guilt-check')">
+                        <span class="icon">📱</span>Feel guilty, check all the messages
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('self-care-path', 30, 20)">
+                        <span class="icon">✨</span>Lock bathroom door. Self-care mode: ON.
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-boundaries-moment" class="scene">
+                <div class="story-text">
+                    You open the gift. Gorgeous skincare stuff. You use some of the hand cream immediately. It smells like birthday peace.
+                    <br><br>
+                    Your phone buzzes. Shop: <strong>"Any thoughts on the bees?"</strong>
+                    <br>
+                    Roberto: <strong>"Alessiaaaaaaa"</strong>
+                    <br><br>
+                    You look at the chonky frog you just finished. It took you two weeks. It made you happy. Nobody commissioned it. You made it because YOU wanted to.
+                    <br><br>
+                    The cat is back at the window. It meows once, like: <strong>"You know what to do."</strong>
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-boundary">100</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-boundary">115</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-boundary">215</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, -65, 'people-pleaser')">
+                        <span class="icon">😰</span>Say yes to everything to keep everyone happy
+                    </button>
+                    <button class="choice-btn" onclick="endGame(0, 35, 'perfect-no')">
+                        <span class="icon">💪</span>Text back: "Thanks but I'm taking a break from commissions!"
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-self-care-path" class="scene">
+                <div class="story-text">
+                    You lock the bathroom door. Phone stays outside. The skincare stuff comes with you.
+                    <br><br>
+                    You do the whole routine. Face cream. Hand cream. Everything. It's weirdly meditative. Like cross stitching but for your face.
+                    <br><br>
+                    When you come out 30 minutes later, you feel... different? Calmer? Your skin is glowing. The cat is sleeping in a sun spot by your window.
+                    <br><br>
+                    Your chonky frog project is on the table. Almost done. You could finish it right now, no pressure, just for fun.
+                    <br><br>
+                    Your phone has new messages but they don't feel urgent anymore.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-care">150</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-care">150</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-care">300</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-100, -100, 'break-peace')">
+                        <span class="icon">📱</span>Check messages and let anxiety back in
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-50, -50, 'perfect-birthday')">
+                        <span class="icon">🐸</span>Finish the frog in peaceful silence
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-reset-moment" class="scene">
+                <div class="story-text">
+                    You close your phone. You open the gift. Beautiful skincare. You immediately put some on.
+                    <br><br>
+                    The calm hits you. When did you last just... stopped? Your chonky frog is almost done. The shop wants 50 bees. Roberto wants a whole ass computer.
+                    <br><br>
+                    But right now? You're just sitting here. Moisturized. On your birthday. The cat has returned and is purring at your window.
+                    <br><br>
+                    You think about what you actually WANT to make. Not what people ask for. Just... what brings you joy.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-reset">100</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sanity-reset">100</div>
+                        <div class="stat-label">SANITY 🧠</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-reset">200</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, -60, 'back-to-stress')">
+                        <span class="icon">😰</span>Open phone, respond to everyone, spiral again
+                    </button>
+                    <button class="choice-btn" onclick="endGame(0, 50, 'liberation-path')">
+                        <span class="icon">✨</span>Keep phone closed. Message later. This moment is yours.
+                    </button>
+                </div>
+            </div>
+            
+            <div id="ending-burnout-crafter" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😵</div>
+                <div class="story-text">
+                    <strong>"Bee Prison"</strong>
+                    <br><br>
+                    You said yes to the 50 bees immediately. By bee #7 you HATED bees. By bee #15 you questioned your entire existence. By bee #23 you were stitching through tears.
+                    <br><br>
+                    Your birthday was spent making bees you didn't even like. Roberto's still texting about his computer. The gift sat unopened for a week.
+                    <br><br>
+                    The cat never came back. Even the cat knew this was a bad path. 💀
+                </div>
+                <div class="rank epic-fail">RANK: BURNOUT CRAFTER 😵</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-1">40</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-boundaries-king" class="scene ending">
+                <div class="ending-title">LEGENDARY ENDING</div>
+                <div class="ending-emoji">👑</div>
+                <div class="story-text">
+                    <strong>"The Negotiator"</strong>
+                    <br><br>
+                    You told Roberto: <strong>"€5000 or no deal."</strong>
+                    <br><br>
+                    Roberto: <strong>"WHAT"</strong>
+                    <br><br>
+                    You: <strong>"That's 847 hours of work, bro. Do the math."</strong>
+                    <br><br>
+                    He went quiet. Then: <strong>"...you know what, that's actually fair. I'll think about it."</strong>
+                    <br><br>
+                    You spent the rest of your birthday finishing your chonky frog, guilt-free. You know your worth now. The cat witnessed this moment and became your eternal ally. 👑✨
+                </div>
+                <div class="rank normal">RANK: BOUNDARIES QUEEN 🔥</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-2">190</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-roberto-trap" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">💻</div>
+                <div class="story-text">
+                    <strong>"The Computer Nightmare"</strong>
+                    <br><br>
+                    You said yes to Roberto's €500 computer commission. You're now 127 hours in. You've stitched half a keyboard. You hate everything.
+                    <br><br>
+                    Roberto keeps sending "progress check?" texts. The shop gave up on you. Your birthday was two months ago.
+                    <br><br>
+                    You dream in cross stitch patterns. The cat moved to a different building. You are in pixel hell. 💀
+                </div>
+                <div class="rank epic-fail">RANK: TRAPPED 💻😭</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-3">0</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-bee-prison" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">🐝</div>
+                <div class="story-text">
+                    <strong>"50 Shades of Bees"</strong>
+                    <br><br>
+                    You said yes out of panic. You're now making bees you hate. Bee after bee after bee. They're cute but you're DEAD INSIDE.
+                    <br><br>
+                    The shop loves them. You want to scream. Roberto's still texting. Your birthday was a blur of yellow and black thread.
+                    <br><br>
+                    The gift? Still wrapped. You'll open it "when you have time." (You never have time.) 🐝💀
+                </div>
+                <div class="rank epic-fail">RANK: BEE PRISONER 🐝</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-4">0</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-guilt-check" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😰</div>
+                <div class="story-text">
+                    <strong>"The Guilt Spiral"</strong>
+                    <br><br>
+                    You had a perfect moment with the gift. Then you checked your phone. The guilt FLOODED in.
+                    <br><br>
+                    You responded to everyone. Said yes to bees. Told Roberto you'd "think about it" (which he took as yes). Suddenly your peaceful birthday became a todo list.
+                    <br><br>
+                    The skincare stuff sits unused. The cat left. You played yourself. 😭
+                </div>
+                <div class="rank epic-fail">RANK: GUILT TRAP 😰</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-5">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-people-pleaser" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😵</div>
+                <div class="story-text">
+                    <strong>"The Yes Machine"</strong>
+                    <br><br>
+                    You said yes to: 50 bees, Roberto's computer (for €500), and three other random requests that came in after.
+                    <br><br>
+                    Your birthday became a business meeting. You're now overcommitted, overwhelmed, and haven't touched your chonky frog in weeks.
+                    <br><br>
+                    The cat watches from outside, shaking its head. Even the cat knows you messed up. 💀
+                </div>
+                <div class="rank epic-fail">RANK: PEOPLE PLEASER 😵</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-6">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-perfect-no" class="scene ending">
+                <div class="ending-title">🏆 PERFECT BIRTHDAY 🏆</div>
+                <div class="ending-emoji">✨</div>
+                <div class="story-text">
+                    <strong>"The Liberation"</strong>
+                    <br><br>
+                    You finished your chonky frog. Took care of your skin. Then texted: <strong>"Thanks but I'm taking a break from commissions!"</strong>
+                    <br><br>
+                    The shop: <strong>"Totally understand! Happy birthday! 🎉"</strong>
+                    <br>
+                    Roberto: <strong>"Fair. Can I at least get a cross stitch mouse? I'll pay properly."</strong>
+                    <br>
+                    You: <strong>"...maybe. Let me enjoy my birthday first 😂"</strong>
+                    <br><br>
+                    You spent the rest of the day making what YOU wanted. No pressure. No deadlines. Just you, your thread, your birthday peace.
+                    <br><br>
+                    The cat came by that evening. You showed it the finished frog. The cat slow-blinked approval. You learned something huge: saying NO opens up space for YES to the right things. 💕🧵
+                    <br><br>
+                    Taking care of yourself FIRST means you have energy for what actually matters. The gift taught you that. The frog proved it. This is your best birthday yet. ✨
+                </div>
+                <div class="rank perfect">🌟 RANK: SELF-CARE LEGEND 🌟</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-7">250</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Experience Other Paths</button>
+            </div>
+            
+            <div id="ending-break-peace" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">📱</div>
+                <div class="story-text">
+                    <strong>"Peace Destroyer"</strong>
+                    <br><br>
+                    You had THE perfect self-care moment. Glowing skin. Calm mind. Then you checked your phone.
+                    <br><br>
+                    The anxiety FLOODED back. All the requests. All the pressure. The peaceful feeling SHATTERED.
+                    <br><br>
+                    You spent the rest of your birthday stressed. The skincare couldn't save you now. The cat left, disappointed. You were SO CLOSE. 😭
+                </div>
+                <div class="rank epic-fail">RANK: SELF-SABOTAGE 📱</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-8">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-perfect-birthday" class="scene ending">
+                <div class="ending-title">AMAZING ENDING</div>
+                <div class="ending-emoji">🐸</div>
+                <div class="story-text">
+                    <strong>"The Peaceful Craft"</strong>
+                    <br><br>
+                    After your self-care moment, you finished the chonky frog in complete peace. No rush. No pressure. Just you and your craft.
+                    <br><br>
+                    Phone stayed silent. Roberto could wait. The shop could wait. This moment was YOURS.
+                    <br><br>
+                    You took a photo of the finished frog with your glowing skin in the background. Caption: "Best birthday ever 💕🐸"
+                    <br><br>
+                    The cat watched from the window, purring. You learned that taking care of yourself ISN'T selfish. It's necessary. And when you're full, THEN you can create from a place of joy, not obligation. ✨
+                </div>
+                <div class="rank normal">RANK: PEACEFUL CRAFTER 🐸💕</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-9">200</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-back-to-stress" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">📱</div>
+                <div class="story-text">
+                    <strong>"The Relapse"</strong>
+                    <br><br>
+                    You had a moment of peace. Then opened your phone. Then responded to everything. Then agreed to half of it.
+                    <br><br>
+                    The calm EVAPORATED. You're back in stress mode. The skincare couldn't save you. You KNEW better but did it anyway.
+                    <br><br>
+                    The cat never came back. It knew you weren't ready. Maybe next year. 😔
+                </div>
+                <div class="rank epic-fail">RANK: STRESS RETURN 😰</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-10">90</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-liberation-path" class="scene ending">
+                <div class="ending-title">GREAT ENDING</div>
+                <div class="ending-emoji">🌸</div>
+                <div class="story-text">
+                    <strong>"The Quiet Rebellion"</strong>
+                    <br><br>
+                    You kept your phone closed. You sat with the calm. You let yourself just... BE on your birthday.
+                    <br><br>
+                    Later (MUCH later), you responded: <strong>"Thanks everyone! Taking today for me ❤️"</strong>
+                    <br><br>
+                    Everyone understood. The shop found someone else. Roberto laughed and said happy birthday. You finished your frog that evening, peaceful.
+                    <br><br>
+                    The cat became a regular visitor. You learned that protecting your peace isn't selfish, it's NECESSARY. You're allowed to rest. You're allowed to just be. 💕✨
+                </div>
+                <div class="rank normal">RANK: PEACEFUL REBEL 🌸</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-11">200</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentEnergy = 100;
+        let currentSanity = 100;
+        
+        function updateStats(energyChange, sanityChange) {
+            currentEnergy = Math.max(0, Math.min(200, currentEnergy + energyChange));
+            currentSanity = Math.max(0, Math.min(200, currentSanity + sanityChange));
+        }
+        
+        function makeChoice(sceneId, energyChange, sanityChange) {
+            updateStats(energyChange, sanityChange);
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const targetScene = document.getElementById('scene-' + sceneId);
+            targetScene.classList.add('active');
+            
+            updateSceneStats(sceneId);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateSceneStats(sceneId) {
+            const total = currentEnergy + currentSanity;
+            
+            const statMap = {
+                'finish-frog': { energy: 'energy-frog', sanity: 'sanity-frog', score: 'score-frog' },
+                'roberto-chaos': { energy: 'energy-roberto', sanity: 'sanity-roberto', score: 'score-roberto' },
+                'shop-panic': { energy: 'energy-shop', sanity: 'sanity-shop', score: 'score-shop' },
+                'gift-mystery': { energy: 'energy-gift', sanity: 'sanity-gift', score: 'score-gift' },
+                'boundaries-moment': { energy: 'energy-boundary', sanity: 'sanity-boundary', score: 'score-boundary' },
+                'self-care-path': { energy: 'energy-care', sanity: 'sanity-care', score: 'score-care' },
+                'reset-moment': { energy: 'energy-reset', sanity: 'sanity-reset', score: 'score-reset' }
+            };
+            
+            if (statMap[sceneId]) {
+                document.getElementById(statMap[sceneId].energy).textContent = currentEnergy;
+                document.getElementById(statMap[sceneId].sanity).textContent = currentSanity;
+                document.getElementById(statMap[sceneId].score).textContent = total;
+            }
+        }
+        
+        function endGame(energyChange, sanityChange, endingId) {
+            updateStats(energyChange, sanityChange);
+            
+            const finalScore = currentEnergy + currentSanity;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const endingScene = document.getElementById('ending-' + endingId);
+            endingScene.classList.add('active');
+            
+            const scoreMap = {
+                'burnout-crafter': 'final-score-1',
+                'boundaries-king': 'final-score-2',
+                'roberto-trap': 'final-score-3',
+                'bee-prison': 'final-score-4',
+                'guilt-check': 'final-score-5',
+                'people-pleaser': 'final-score-6',
+                'perfect-no': 'final-score-7',
+                'break-peace': 'final-score-8',
+                'perfect-birthday': 'final-score-9',
+                'back-to-stress': 'final-score-10',
+                'liberation-path': 'final-score-11'
+            };
+            
+            const scoreElement = document.getElementById(scoreMap[endingId]);
+            if (scoreElement) {
+                scoreElement.textContent = finalScore;
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function restart() {
+            currentEnergy = 100;
+            currentSanity = 100;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            document.getElementById('scene-start').classList.add('active');
+            
+            document.getElementById('energy-value').textContent = '100';
+            document.getElementById('sanity-value').textContent = '100';
+            document.getElementById('total-score').textContent = '200';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carla's Day Off: The Ultimate Self-Care Quest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .decorative-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        
+        .circle1 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            top: -60px;
+            right: -60px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .circle2 {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #fab1a0, #ff7675);
+            bottom: -45px;
+            left: -45px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        .circle3 {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            top: 40%;
+            right: -35px;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(20px) rotate(180deg); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.3;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-style: italic;
+        }
+        
+        .scene {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .scene.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .story-text {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2d3436;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 3px solid #ff9a9e;
+        }
+        
+        .story-text strong {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #2d3436;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .choice-btn:hover::before {
+            left: 100%;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.6);
+        }
+        
+        .choice-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .stat-display {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat.updated {
+            animation: statPulse 0.5s ease;
+        }
+        
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+        
+        .total-score {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #2d3436;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+        
+        .ending {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .ending-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .ending-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .rank {
+            font-size: 24px;
+            font-weight: 900;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .rank.epic-fail {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+        
+        .rank.normal {
+            background: linear-gradient(135deg, #fab1a0, #ffeaa7);
+            color: #2d3436;
+        }
+        
+        .rank.perfect {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #2d3436;
+            animation: perfectShine 2s ease infinite;
+        }
+        
+        @keyframes perfectShine {
+            0%, 100% { box-shadow: 0 0 20px rgba(253, 203, 110, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(253, 203, 110, 0.9); }
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.6);
+        }
+        
+        .decorative-shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .heart {
+            width: 60px;
+            height: 60px;
+            background: #ff6b6b;
+            top: 15%;
+            left: -30px;
+            transform: rotate(45deg);
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #ff6b6b;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -30px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: -30px;
+        }
+        
+        .star {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid #ffeaa7;
+            position: relative;
+            bottom: 15%;
+            right: -20px;
+            animation: float 12s ease-in-out infinite reverse;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-circles">
+            <div class="circle circle1"></div>
+            <div class="circle circle2"></div>
+            <div class="circle circle3"></div>
+        </div>
+        <div class="decorative-shape heart"></div>
+        <div class="decorative-shape star"></div>
+        
+        <div class="content">
+            <h1 class="title">Carla's Day Off</h1>
+            <p class="subtitle">✨ The Ultimate Self-Care Quest ✨</p>
+            
+            <div id="scene-start" class="scene active">
+                <div class="story-text">
+                    Happy birthday, Carla! 🎂 It's 8 AM and you're already awake (because of course you are). Your phone buzzes with notifications:
+                    <br><br>
+                    📱 <strong>"Mrs. Carla, HELP! I still don't understand fractions!!"</strong> (It's Marco, the dense one)
+                    <br><br>
+                    From the living room, you hear: <strong>"Amore... I have a headache again..."</strong> (Donato is on the couch with his laptop)
+                    <br><br>
+                    🐱 The building cat is meowing dramatically outside your door
+                    <br><br>
+                    🎁 Your birthday gift basket sits on the table, unopened, filled with relaxation goodies
+                    <br><br>
+                    What do you do, birthday queen?
+                </div>
+                <div class="stat-display">
+                    <div class="stat" id="energy-stat">
+                        <div class="stat-value" id="energy-value">100</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat" id="peace-stat">
+                        <div class="stat-value" id="peace-value">0</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="total-score">100</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="makeChoice('self-care-rebel', 20, 30)">
+                        <span class="icon">🧘‍♀️</span>Open the gift basket and commit to relaxation
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('cooking-trap', -30, 5)">
+                        <span class="icon">👨‍🍳</span>Start planning birthday lunch for everyone
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('tutor-mode', -40, 0)">
+                        <span class="icon">📚</span>Answer Marco's fraction emergency
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('cat-distraction', 0, 20)">
+                        <span class="icon">🐱</span>Deal with the meowing cat situation
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-self-care-rebel" class="scene">
+                <div class="story-text">
+                    You open the gift basket. There's tea, a cozy blanket, face masks, everything perfect. You're about to settle in when...
+                    <br><br>
+                    <strong>"Amore?"</strong> Donato calls from the living room. <strong>"Can you bring me my headache medicine?"</strong>
+                    <br><br>
+                    The tutoring student texts again: <strong>"PLEASEEE I have a test tomorrow!"</strong>
+                    <br><br>
+                    The building cat has somehow escalated to scratching the door.
+                    <br><br>
+                    You're holding a face mask in one hand and your phone in the other. The universe is testing you.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-rebel">120</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-rebel">30</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-rebel">150</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-60, -10, 'guilt-spiral')">
+                        <span class="icon">😰</span>Help everyone first, relax later (classic trap)
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-20, 40, 'boundaries-win')">
+                        <span class="icon">🚪</span>Text back: "It's my birthday. Tomorrow."
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-cooking-trap" class="scene">
+                <div class="story-text">
+                    You start mentally planning the menu. Pasta, obviously. Maybe that roast Donato likes. Dessert. You're already opening the fridge when you realize...
+                    <br><br>
+                    <strong>It's YOUR birthday.</strong> You're cooking for YOUR birthday. Again.
+                    <br><br>
+                    The building cat appears at the window, watching you like a judgmental food critic. Donato is still on the couch working (with his headache). The gift basket remains unopened.
+                    <br><br>
+                    You have ingredients in your hands. What now?
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-cooking">70</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-cooking">5</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-cooking">75</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-30, -5, 'cooking-martyr')">
+                        <span class="icon">🍝</span>Continue cooking (it's fine, you love them)
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('rebellion-moment', 30, 45)">
+                        <span class="icon">📞</span>Put down the ingredients. Order takeout. REBEL.
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-rebellion-moment" class="scene">
+                <div class="story-text">
+                    You put down the ingredients. You pick up your phone. You order from that nice place down the street.
+                    <br><br>
+                    <strong>"Donato,"</strong> you announce, <strong>"we're getting takeout for my birthday."</strong>
+                    <br><br>
+                    He looks up from his laptop, surprised. <strong>"Amore, are you feeling okay?"</strong>
+                    <br><br>
+                    You're feeling REVOLUTIONARY. The building cat is still watching through the window. It seems... approving? You have an hour until the food arrives.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-rebel2">100</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-rebel2">50</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-rebel2">150</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, -20, 'anxiety-eating')">
+                        <span class="icon">😰</span>Panic about calories in takeout
+                    </button>
+                    <button class="choice-btn" onclick="endGame(0, 50, 'perfect-rebellion')">
+                        <span class="icon">🐱</span>Follow the cat's gaze. It's looking at something...
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-tutor-mode" class="scene">
+                <div class="story-text">
+                    You text Marco back: <strong>"Okay, let me explain fractions ONE MORE TIME."</strong>
+                    <br><br>
+                    Three hours later, he still doesn't get it. <strong>"So if I have 3/4 of a pizza..."</strong>
+                    <br><br>
+                    <strong>"Marco, we've done this problem FIFTEEN TIMES."</strong>
+                    <br><br>
+                    Your energy is depleted. Your gift basket is unopened. Donato made himself lunch. The building cat has given up and left. You're explaining fractions on your birthday.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-tutor">60</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-tutor">0</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-tutor">60</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-30, 5, 'tutor-martyr')">
+                        <span class="icon">📚</span>Continue until he understands (never)
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-10, 25, 'rage-quit')">
+                        <span class="icon">🔥</span>Rage quit: "Marco, it's my BIRTHDAY. YouTube exists. Goodbye."
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-cat-distraction" class="scene">
+                <div class="story-text">
+                    You open the door. The building cat walks in like it owns the place, ignoring you completely. It heads straight to the window and stares outside.
+                    <br><br>
+                    Curious, you follow its gaze. There's a small garden area you never really noticed before, with a bench. It looks... peaceful. The cat meows once, as if saying <strong>"You're welcome."</strong>
+                    <br><br>
+                    Donato calls from the living room: <strong>"Amore, did you let that cat in again?"</strong>
+                    <br><br>
+                    The cat is now sitting by your gift basket, still staring at the window. This cat has an agenda.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-cat">100</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-cat">20</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-cat">120</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-40, 10, 'cat-chaos')">
+                        <span class="icon">🧹</span>Chase the cat out and clean up
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('cat-wisdom', 0, 30)">
+                        <span class="icon">🤔</span>Take your gift basket and go to that garden bench
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-cat-wisdom" class="scene">
+                <div class="story-text">
+                    You grab your gift basket and head down to the garden bench. The building cat follows, then sits next to you like a tiny furry therapist.
+                    <br><br>
+                    You open the tea. The blanket. You sit in the morning sun. The cat purrs. For the first time in months, you're not thinking about cooking, tutoring, or cleaning.
+                    <br><br>
+                    Your phone buzzes. Marco: <strong>"Sorry to bother on your birthday, Mrs. Carla!"</strong> (He figured it out!)
+                    <br><br>
+                    Another buzz. Donato: <strong>"Where are you? Are you okay?"</strong>
+                    <br><br>
+                    You look at the cat. The cat looks at you. You both know what must be done.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-wisdom">100</div>
+                        <div class="stat-label">ENERGY ☀️</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="peace-wisdom">50</div>
+                        <div class="stat-label">PEACE 🧘‍♀️</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-wisdom">150</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, -20, 'guilty-return')">
+                        <span class="icon">😰</span>Rush back home (guilt activated)
+                    </button>
+                    <button class="choice-btn" onclick="endGame(0, 50, 'perfect-zen')">
+                        <span class="icon">🧘‍♀️</span>Text back: "Found a quiet spot. Back in an hour." Stay.
+                    </button>
+                </div>
+            </div>
+            
+            <div id="ending-guilt-spiral" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😰</div>
+                <div class="story-text">
+                    <strong>"The Guilt Spiral"</strong>
+                    <br><br>
+                    You helped Donato, tutored Marco, fed the cat, and THEN tried to relax. By then it was 11 PM. You fell asleep with a face mask on. The gift basket remained mostly unused.
+                    <br><br>
+                    Next year, you tell yourself. Next year you'll actually rest on your birthday. (Narrator: She won't.)
+                </div>
+                <div class="rank epic-fail">RANK: MARTYR MODE 😭</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-1">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-boundaries-win" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🚪</div>
+                <div class="story-text">
+                    <strong>"The Boundary Setter"</strong>
+                    <br><br>
+                    You texted "It's my birthday. Tomorrow." and put the phone face-down. Donato got his own medicine. Marco survived. You did your face mask and drank tea.
+                    <br><br>
+                    It felt weird saying no. But also... kind of good? You might do this again. Maybe. If you're feeling brave.
+                </div>
+                <div class="rank normal">RANK: PROGRESS! 👏</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-2">140</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-cooking-martyr" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">🍝</div>
+                <div class="story-text">
+                    <strong>"The Birthday Chef"</strong>
+                    <br><br>
+                    You cooked an elaborate birthday lunch. For yourself. Everyone loved it. You were exhausted. The gift basket remained unopened until next week.
+                    <br><br>
+                    Donato: "This was amazing, amore!" You: *dead inside* "Thanks, love." The cat watched judgmentally from outside.
+                </div>
+                <div class="rank epic-fail">RANK: CLASSIC TRAP 😔</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-3">40</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-perfect-rebellion" class="scene ending">
+                <div class="ending-title">🏆 PERFECT BIRTHDAY 🏆</div>
+                <div class="ending-emoji">✨</div>
+                <div class="story-text">
+                    <strong>"The Cat Whisperer's Revelation"</strong>
+                    <br><br>
+                    You followed the cat's gaze. It was looking at Donato, who had fallen asleep on the couch with his laptop. His headache defeated him, but he'd been trying to work through it... on your birthday.
+                    <br><br>
+                    The building cat meowed softly, as if to say: <strong>"See? He's tired too. You both need a break."</strong>
+                    <br><br>
+                    You woke him gently. <strong>"Amore, let's eat this takeout, share this gift basket tea, and take a nap together."</strong>
+                    <br><br>
+                    He smiled, finally relaxing: <strong>"Best birthday idea ever."</strong>
+                    <br><br>
+                    The cat approved from the windowsill. Sometimes the perfect birthday isn't about grand gestures. It's about saying: "We're both exhausted, let's rest together." 💕
+                </div>
+                <div class="rank perfect">🌟 RANK: ENLIGHTENED 🌟</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-4">200</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Experience Other Paths</button>
+            </div>
+            
+            <div id="ending-anxiety-eating" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😰</div>
+                <div class="story-text">
+                    <strong>"The Anxiety Spiral"</strong>
+                    <br><br>
+                    You ordered takeout, then immediately panicked about calories. You ate half a serving, felt guilty, then stress-cooked a salad to "balance it out." 
+                    <br><br>
+                    By evening, you'd spent more energy worrying about food than you would have just cooking. The building cat left in disappointment. Even the cat knew you played yourself.
+                </div>
+                <div class="rank epic-fail">RANK: OVERTHINKING 😔</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-5">30</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-tutor-martyr" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">📚</div>
+                <div class="story-text">
+                    <strong>"The Fraction Warrior"</strong>
+                    <br><br>
+                    Six hours later, Marco finally understood fractions. It's 8 PM. Your birthday is basically over. Your gift basket mocks you from across the room.
+                    <br><br>
+                    Marco texts: "Thank you Mrs. Carla! You're the best!" You: *staring into the void* "You're welcome, Marco."
+                </div>
+                <div class="rank epic-fail">RANK: NOBLE BUT NO 😭</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-6">35</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-rage-quit" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🔥</div>
+                <div class="story-text">
+                    <strong>"The Liberation"</strong>
+                    <br><br>
+                    You rage-quit tutoring on your birthday. Marco was shocked. You were shocked at yourself. But then... you used the gift basket. You relaxed. You felt ALIVE.
+                    <br><br>
+                    Later, Marco texted: "I'm sorry Mrs. Carla, I figured it out on YouTube!" See? They can survive without you. Revolutionary.
+                </div>
+                <div class="rank normal">RANK: LIBERATION! 🎉</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-7">75</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-cat-chaos" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🧹</div>
+                <div class="story-text">
+                    <strong>"The Clean-Up Crew"</strong>
+                    <br><br>
+                    You chased the cat out and cleaned up. It took 30 minutes. Then you finally sat down with your gift basket. It was nice. Not perfect, but nice.
+                    <br><br>
+                    The cat never came back. You broke its trust. It found another human to judge. Probably for the best.
+                </div>
+                <div class="rank normal">RANK: DECENT 👍</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-8">70</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-perfect-zen" class="scene ending">
+                <div class="ending-title">GREAT ENDING</div>
+                <div class="ending-emoji">🧘‍♀️</div>
+                <div class="story-text">
+                    <strong>"The Garden Retreat"</strong>
+                    <br><br>
+                    You stayed in the garden for an hour. Just you, the tea, the blanket, and the building cat. When you returned, Donato had ordered dinner and said, "Happy birthday, amore. You deserved that."
+                    <br><br>
+                    The cat visits your window sometimes now. You wave. You've formed an alliance. The alliance of setting boundaries and finding quiet moments.
+                </div>
+                <div class="rank normal">RANK: WISE CHOICE 🌿</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-9">180</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-guilty-return" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😰</div>
+                <div class="story-text">
+                    <strong>"The Guilt Rush"</strong>
+                    <br><br>
+                    You had 10 minutes of peace, then the guilt kicked in. You rushed home, helped Donato, answered emails, cleaned the kitchen. The gift basket sat abandoned in the garden.
+                    <br><br>
+                    The building cat retrieved it later and donated it to a more deserving human. You failed the cat's test. The cat is disappointed.
+                </div>
+                <div class="rank epic-fail">RANK: THE CAT JUDGES YOU 🐱</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-10">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentEnergy = 100;
+        let currentPeace = 0;
+        
+        function updateStats(energyChange, peaceChange) {
+            currentEnergy = Math.max(0, Math.min(200, currentEnergy + energyChange));
+            currentPeace = Math.max(0, Math.min(200, currentPeace + peaceChange));
+        }
+        
+        function makeChoice(sceneId, energyChange, peaceChange) {
+            updateStats(energyChange, peaceChange);
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const targetScene = document.getElementById('scene-' + sceneId);
+            targetScene.classList.add('active');
+            
+            updateSceneStats(sceneId);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateSceneStats(sceneId) {
+            const total = currentEnergy + currentPeace;
+            
+            const statMap = {
+                'self-care-rebel': { energy: 'energy-rebel', peace: 'peace-rebel', score: 'score-rebel' },
+                'cooking-trap': { energy: 'energy-cooking', peace: 'peace-cooking', score: 'score-cooking' },
+                'rebellion-moment': { energy: 'energy-rebel2', peace: 'peace-rebel2', score: 'score-rebel2' },
+                'tutor-mode': { energy: 'energy-tutor', peace: 'peace-tutor', score: 'score-tutor' },
+                'cat-distraction': { energy: 'energy-cat', peace: 'peace-cat', score: 'score-cat' },
+                'cat-wisdom': { energy: 'energy-wisdom', peace: 'peace-wisdom', score: 'score-wisdom' }
+            };
+            
+            if (statMap[sceneId]) {
+                document.getElementById(statMap[sceneId].energy).textContent = currentEnergy;
+                document.getElementById(statMap[sceneId].peace).textContent = currentPeace;
+                document.getElementById(statMap[sceneId].score).textContent = total;
+            }
+        }
+        
+        function endGame(energyChange, peaceChange, endingId) {
+            updateStats(energyChange, peaceChange);
+            
+            const finalScore = currentEnergy + currentPeace;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const endingScene = document.getElementById('ending-' + endingId);
+            endingScene.classList.add('active');
+            
+            const scoreMap = {
+                'guilt-spiral': 'final-score-1',
+                'boundaries-win': 'final-score-2',
+                'cooking-martyr': 'final-score-3',
+                'perfect-rebellion': 'final-score-4',
+                'anxiety-eating': 'final-score-5',
+                'tutor-martyr': 'final-score-6',
+                'rage-quit': 'final-score-7',
+                'cat-chaos': 'final-score-8',
+                'perfect-zen': 'final-score-9',
+                'guilty-return': 'final-score-10'
+            };
+            
+            const scoreElement = document.getElementById(scoreMap[endingId]);
+            if (scoreElement) {
+                scoreElement.textContent = finalScore;
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function restart() {
+            currentEnergy = 100;
+            currentPeace = 0;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            document.getElementById('scene-start').classList.add('active');
+            
+            document.getElementById('energy-value').textContent = '100';
+            document.getElementById('peace-value').textContent = '0';
+            document.getElementById('total-score').textContent = '100';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

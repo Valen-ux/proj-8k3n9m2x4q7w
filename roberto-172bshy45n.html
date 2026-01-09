@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roberto's Epic Birthday Quest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .decorative-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .circle1 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            top: -75px;
+            right: -75px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .circle2 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        .circle3 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            top: 50%;
+            right: -40px;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px #ffd700;
+            line-height: 1.4;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .scene {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .scene.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .story-text {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2d3436;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 3px solid #667eea;
+        }
+        
+        .story-text strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .choice-btn:hover::before {
+            left: 100%;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .choice-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .stat-display {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat.updated {
+            animation: statPulse 0.5s ease;
+        }
+        
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        .total-score {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+        
+        .stat-change {
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-change.positive {
+            background: rgba(56, 239, 125, 0.2);
+            color: #11998e;
+        }
+        
+        .stat-change.negative {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ee5a6f;
+        }
+        
+        .ending {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .ending-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .ending-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .rank {
+            font-size: 24px;
+            font-weight: 900;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .rank.epic-fail {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+        
+        .rank.normal {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            color: #2d3436;
+        }
+        
+        .rank.perfect {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #2d3436;
+            animation: perfectShine 2s ease infinite;
+        }
+        
+        @keyframes perfectShine {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+        }
+        
+        .decorative-shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 100px solid #667eea;
+            top: 20%;
+            left: -25px;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .square {
+            width: 80px;
+            height: 80px;
+            background: #ffd700;
+            bottom: 20%;
+            right: -40px;
+            transform: rotate(45deg);
+            animation: float 12s ease-in-out infinite reverse;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-circles">
+            <div class="circle circle1"></div>
+            <div class="circle circle2"></div>
+            <div class="circle circle3"></div>
+        </div>
+        <div class="decorative-shape triangle"></div>
+        <div class="decorative-shape square"></div>
+        
+        <div class="content">
+            <h1 class="title">ROBERTO'S EPIC BIRTHDAY QUEST</h1>
+            <p class="subtitle">🎮 Level Up Complete! 🎂</p>
+            
+            <div id="scene-start" class="scene active">
+                <div class="story-text">
+                    It's your birthday, Roberto! 🎉 You wake up in your natural habitat (your home) to the gentle hum of AWS servers running in the background. Your phone buzzes with three notifications:
+                    <br><br>
+                    📧 <strong>"URGENT: Production down in eu-south-1 (Turin)"</strong>
+                    <br>
+                    🎾 <strong>"Padel court reserved for 2pm!"</strong>
+                    <br>
+                    🎮 <strong>"Steam: Your wishlist game is 50% off TODAY ONLY"</strong>
+                    <br><br>
+                    What's your move, birthday legend?
+                </div>
+                <div class="stat-display">
+                    <div class="stat" id="energy-stat">
+                        <div class="stat-value" id="energy-value">100</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat" id="fun-stat">
+                        <div class="stat-value" id="fun-value">0</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="total-score">100</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="makeChoice('aws-hero', -40, 0)">
+                        <span class="icon">💻</span>Fix AWS (it's always DNS anyway)
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('padel-time', -10, 20)">
+                        <span class="icon">🎾</span>Hit the padel court
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('gamer-mode', -5, 30)">
+                        <span class="icon">🎮</span>Buy the game and become one with the couch
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('ignore-all', 20, 5)">
+                        <span class="icon">😴</span>Ignore everything and go back to sleep
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-aws-hero" class="scene">
+                <div class="story-text">
+                    You open your laptop. "It's my birthday," you mutter, "but AWS doesn't care about birthdays."
+                    <br><br>
+                    The issue is in <strong>Turin</strong>. Of course it is. You SSH into the instance and... wait, is that... someone deployed on a Friday? ON YOUR BIRTHDAY FRIDAY?
+                    <br><br>
+                    After 3 hours of debugging, you discover the problem: someone accidentally set the region to <strong>"eu-south-1-pineapple-pizza"</strong> which doesn't exist. Classic Turin move.
+                </div>
+                <div class="stat-display">
+                    <div class="stat" id="energy-stat-2">
+                        <div class="stat-value" id="energy-value-2">60</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat" id="fun-stat-2">
+                        <div class="stat-value" id="fun-value-2">0</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="total-score-2">60</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-20, 0, 'aws-burnout')">
+                        <span class="icon">📊</span>Write a detailed post-mortem
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-10, 15, 'aws-hero')">
+                        <span class="icon">🦸</span>Fix it and demand birthday PTO
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-padel-time" class="scene">
+                <div class="story-text">
+                    You grab your racket and head to the padel court. The sun is shining, the court is perfect, and for once you're actually leaving the house!
+                    <br><br>
+                    Your opponent arrives: it's <strong>Jeff Bezos</strong>. "I heard you work for AWS," he says, smashing a serve at 200 km/h. "Let's talk about your Lambda cold start times."
+                    <br><br>
+                    This isn't padel anymore. This is a <strong>performance review with extra steps</strong>.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-padel">90</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="fun-padel">20</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-padel">110</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-20, 25, 'padel-win')">
+                        <span class="icon">🏆</span>Destroy him with your backhand
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-30, 10, 'padel-sellout')">
+                        <span class="icon">💼</span>Let him win and get promoted
+                    </button>
+                    <button class="choice-btn" onclick="makeChoice('padel-escape', 10, 30)">
+                        <span class="icon">🏃</span>Fake an emergency and escape
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-padel-escape" class="scene">
+                <div class="story-text">
+                    You pretend your phone is ringing. "Sorry Jeff, family emergency!" You sprint away before he can respond.
+                    <br><br>
+                    You're now home, safe, free, and <strong>still have your whole birthday ahead of you</strong>. Your couch has never looked more inviting. Your gaming setup gleams in the afternoon light.
+                    <br><br>
+                    This is your moment. What do you do with your reclaimed freedom?
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-escape">100</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="fun-escape">50</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-escape">150</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-50, 0, 'guilt-spiral')">
+                        <span class="icon">😰</span>Feel guilty and check work Slack
+                    </button>
+                    <button class="choice-btn" onclick="endGame(0, 50, 'perfect-birthday')">
+                        <span class="icon">🎯</span>Order gelato from that Turin place you love
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-gamer-mode" class="scene">
+                <div class="story-text">
+                    You click "Buy Now" so fast your mouse almost catches fire. Download complete in 3... 2... 1...
+                    <br><br>
+                    <strong>GAME LAUNCHED.</strong>
+                    <br><br>
+                    The next 4 hours disappear in a blur of gaming excellence. You've mastered combos, conquered bosses. Your couch has molded perfectly to your body shape.
+                    <br><br>
+                    But wait... your stomach growls. You need sustenance.
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-gamer">95</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="fun-gamer">30</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-gamer">125</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-5, 35, 'pizza-path')">
+                        <span class="icon">🍕</span>Order pizza and continue gaming
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-45, -10, 'tragic-mistake')">
+                        <span class="icon">😰</span>Check work Slack "just once"
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scene-ignore-all" class="scene">
+                <div class="story-text">
+                    You put your phone on airplane mode, throw it across the room, and burrow back into your blankets like a birthday hermit.
+                    <br><br>
+                    <strong>4 hours later...</strong>
+                    <br><br>
+                    You wake up to 47 missed calls, 12 Slack messages, and a carrier pigeon from AWS Turin office. But you know what? You're <strong>WELL RESTED</strong> and it's still your birthday.
+                    <br><br>
+                    The world can wait. But what's your next move?
+                </div>
+                <div class="stat-display">
+                    <div class="stat">
+                        <div class="stat-value" id="energy-sleep">120</div>
+                        <div class="stat-label">ENERGY ⚡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="fun-sleep">5</div>
+                        <div class="stat-label">FUN 🎉</div>
+                    </div>
+                </div>
+                <div class="total-score">TOTAL SCORE: <span id="score-sleep">125</span></div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="endGame(-20, 15, 'zen-master')">
+                        <span class="icon">🧘</span>Continue ignoring everything
+                    </button>
+                    <button class="choice-btn" onclick="endGame(-90, -5, 'total-chaos')">
+                        <span class="icon">🔥</span>Check messages and embrace chaos
+                    </button>
+                </div>
+            </div>
+            
+            <div id="ending-aws-burnout" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">💀</div>
+                <div class="story-text">
+                    <strong>"Birthday Burnout"</strong>
+                    <br><br>
+                    You spent 6 hours writing a 47-page post-mortem on your birthday. Your manager called it "impressive." You called it "the death of joy."
+                    <br><br>
+                    You fell asleep at your desk at 11:58 PM. Your birthday cake remained uncut.
+                </div>
+                <div class="rank epic-fail">RANK: EPIC FAIL 😭</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-1">40</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-aws-hero" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🦸</div>
+                <div class="story-text">
+                    <strong>"The Reluctant Hero"</strong>
+                    <br><br>
+                    You fixed Turin, demanded PTO, and spent the evening gaming. It's not the worst birthday. Your manager approved your time off out of guilt.
+                    <br><br>
+                    Tomorrow you'll actually enjoy your birthday. Probably.
+                </div>
+                <div class="rank normal">RANK: DECENT 👍</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-2">65</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-padel-win" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🏆</div>
+                <div class="story-text">
+                    <strong>"The Padel Champion"</strong>
+                    <br><br>
+                    You destroyed Bezos 6-0, 6-0. He was impressed but exhausted. You were also exhausted. You went home and collapsed.
+                    <br><br>
+                    Worth it? Yeah, probably. Your friends will never believe this story.
+                </div>
+                <div class="rank normal">RANK: SOLID 💪</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-3">95</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-padel-sellout" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">💼</div>
+                <div class="story-text">
+                    <strong>"The Sellout"</strong>
+                    <br><br>
+                    You let Bezos win. He promoted you to Senior Principal Engineer. You spent your birthday evening in a 3-hour meeting about "synergizing cloud optimization strategies."
+                    <br><br>
+                    The raise was nice. Your soul? Not so much.
+                </div>
+                <div class="rank epic-fail">RANK: SOLD OUT 💸</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-4">70</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-guilt-spiral" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">😰</div>
+                <div class="story-text">
+                    <strong>"The Guilt Spiral"</strong>
+                    <br><br>
+                    You escaped Bezos, came home, then CHECKED SLACK. Three P0 incidents. You spent the next 8 hours debugging.
+                    <br><br>
+                    Your birthday ended at 2 AM with you stress-eating cold leftover pasta. Jeff Bezos sent you a "Thanks for the match!" email. You cried a little.
+                </div>
+                <div class="rank epic-fail">RANK: TRAGIC 😭</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-5">50</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-perfect-birthday" class="scene ending">
+                <div class="ending-title">🏆 PERFECT BIRTHDAY 🏆</div>
+                <div class="ending-emoji">✨</div>
+                <div class="story-text">
+                    <strong>"The Enlightened One"</strong>
+                    <br><br>
+                    You escaped the padel performance review, went home, and ordered gelato from that amazing Turin place you discovered on your last work trip. The irony is <strong>chef's kiss</strong>.
+                    <br><br>
+                    You spent the evening gaming with authentic Italian gelato, in your home, with zero work stress. You turned Turin (the source of AWS pain) into Turin (the source of birthday joy).
+                    <br><br>
+                    You've achieved the PERFECT BIRTHDAY. This is the way. 🎮🍨👑
+                </div>
+                <div class="rank perfect">🌟 RANK: LEGENDARY 🌟</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-6">200</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Experience Other Paths</button>
+            </div>
+            
+            <div id="ending-pizza-path" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🍕</div>
+                <div class="story-text">
+                    <strong>"The Classic Gamer Birthday"</strong>
+                    <br><br>
+                    Gaming + Pizza = a respectable birthday. You conquered several boss fights, ate an entire pizza, and never changed out of your pajamas.
+                    <br><br>
+                    It's not revolutionary, but it's honest work. Solid 7.5/10 birthday.
+                </div>
+                <div class="rank normal">RANK: CLASSIC 🎮</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-7">155</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-tragic-mistake" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">💀</div>
+                <div class="story-text">
+                    <strong>"The Tragic Mistake"</strong>
+                    <br><br>
+                    You were living the dream: gaming bliss. Then you checked Slack. AWS was on fire. Turin was down. Everything was chaos.
+                    <br><br>
+                    You spent 9 hours debugging while your game auto-paused and mocked you. The Steam sale ended. Your birthday ended. Everything ended.
+                </div>
+                <div class="rank epic-fail">RANK: CATASTROPHIC 🔥</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-8">40</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-zen-master" class="scene ending">
+                <div class="ending-title">NORMAL ENDING</div>
+                <div class="ending-emoji">🧘</div>
+                <div class="story-text">
+                    <strong>"Birthday Zen Master"</strong>
+                    <br><br>
+                    You slept, woke up, and continued ignoring the world. AWS survived. Your messages remained unread. You achieved inner peace through aggressive boundaries.
+                    <br><br>
+                    Some say you've transcended. Others say you're just really good at airplane mode. Either way: respectable.
+                </div>
+                <div class="rank normal">RANK: ZEN AF 🧘</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-9">120</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+            
+            <div id="ending-total-chaos" class="scene ending">
+                <div class="ending-title">EPIC FAIL</div>
+                <div class="ending-emoji">🔥</div>
+                <div class="story-text">
+                    <strong>"Total Chaos"</strong>
+                    <br><br>
+                    You woke up refreshed, then immediately checked your 47 missed messages. Everything was on fire. Turin was down. Bezos was angry you missed padel. Your game sale expired.
+                    <br><br>
+                    You spent 12 hours fixing everything while eating birthday cake at your desk. You saved AWS but destroyed your birthday. The carrier pigeon is now your only friend.
+                </div>
+                <div class="rank epic-fail">RANK: DISASTER 🌪️</div>
+                <div class="total-score">FINAL SCORE: <span id="final-score-10">30</span>/200</div>
+                <button class="restart-btn" onclick="restart()">🔄 Try Another Path</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentEnergy = 100;
+        let currentFun = 0;
+        
+        function updateStats(energyChange, funChange) {
+            currentEnergy = Math.max(0, Math.min(200, currentEnergy + energyChange));
+            currentFun = Math.max(0, Math.min(200, currentFun + funChange));
+        }
+        
+        function makeChoice(sceneId, energyChange, funChange) {
+            updateStats(energyChange, funChange);
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const targetScene = document.getElementById('scene-' + sceneId);
+            targetScene.classList.add('active');
+            
+            updateSceneStats(sceneId);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateSceneStats(sceneId) {
+            const total = currentEnergy + currentFun;
+            
+            if (sceneId === 'aws-hero') {
+                document.getElementById('energy-value-2').textContent = currentEnergy;
+                document.getElementById('fun-value-2').textContent = currentFun;
+                document.getElementById('total-score-2').textContent = total;
+            } else if (sceneId === 'padel-time') {
+                document.getElementById('energy-padel').textContent = currentEnergy;
+                document.getElementById('fun-padel').textContent = currentFun;
+                document.getElementById('score-padel').textContent = total;
+            } else if (sceneId === 'padel-escape') {
+                document.getElementById('energy-escape').textContent = currentEnergy;
+                document.getElementById('fun-escape').textContent = currentFun;
+                document.getElementById('score-escape').textContent = total;
+            } else if (sceneId === 'gamer-mode') {
+                document.getElementById('energy-gamer').textContent = currentEnergy;
+                document.getElementById('fun-gamer').textContent = currentFun;
+                document.getElementById('score-gamer').textContent = total;
+            } else if (sceneId === 'ignore-all') {
+                document.getElementById('energy-sleep').textContent = currentEnergy;
+                document.getElementById('fun-sleep').textContent = currentFun;
+                document.getElementById('score-sleep').textContent = total;
+            }
+        }
+        
+        function endGame(energyChange, funChange, endingId) {
+            updateStats(energyChange, funChange);
+            
+            const finalScore = currentEnergy + currentFun;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            const endingScene = document.getElementById('ending-' + endingId);
+            endingScene.classList.add('active');
+            
+            const scoreMap = {
+                'aws-burnout': 'final-score-1',
+                'aws-hero': 'final-score-2',
+                'padel-win': 'final-score-3',
+                'padel-sellout': 'final-score-4',
+                'guilt-spiral': 'final-score-5',
+                'perfect-birthday': 'final-score-6',
+                'pizza-path': 'final-score-7',
+                'tragic-mistake': 'final-score-8',
+                'zen-master': 'final-score-9',
+                'total-chaos': 'final-score-10'
+            };
+            
+            const scoreElement = document.getElementById(scoreMap[endingId]);
+            if (scoreElement) {
+                scoreElement.textContent = finalScore;
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function restart() {
+            currentEnergy = 100;
+            currentFun = 0;
+            
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            document.getElementById('scene-start').classList.add('active');
+            
+            document.getElementById('energy-value').textContent = '100';
+            document.getElementById('fun-value').textContent = '0';
+            document.getElementById('total-score').textContent = '100';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
